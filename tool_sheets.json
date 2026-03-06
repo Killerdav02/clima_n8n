@@ -1,0 +1,130 @@
+{
+  "name": "tool_sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "jsonExample",
+        "jsonExample": "{\n  \"fecha\": \"string\",\n  \"ciudad\": \"string\",\n  \"temperature_c\": 0,\n  \"windspeed_kmh\": 0,\n  \"weather_code\": 0\n}"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "5a392438-bb6e-40d3-b6e0-240164a9fde4",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1KJJvq39-fxhRV7hj8SFbyg2e5yS0ky45oJWGnnhB6EM",
+          "mode": "list",
+          "cachedResultName": "Clima",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1KJJvq39-fxhRV7hj8SFbyg2e5yS0ky45oJWGnnhB6EM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1KJJvq39-fxhRV7hj8SFbyg2e5yS0ky45oJWGnnhB6EM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {
+            "temperature_c": "={{ $json.temperature_c }}",
+            "windspeed_kmh": "={{ $json.windspeed_kmh }}",
+            "weather_code": "={{ $json.weather_code }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "temperature_c",
+              "displayName": "temperature_c",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "windspeed_kmh",
+              "displayName": "windspeed_kmh",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "weather_code",
+              "displayName": "weather_code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "b5dd7677-9996-450d-af0f-738d95327238",
+      "name": "actualizar_documento_sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YeAGutzLOMVb9VmR",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "actualizar_documento_sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "da00828f-b475-463d-8dfa-c36738b60eab",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9c75da3d2d5c9c1fee706ce308b698852cedf51445adaf9baf637ffb715d95f8"
+  },
+  "id": "vtmMa4CYQA4b0750",
+  "tags": []
+}
